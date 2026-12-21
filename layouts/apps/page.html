@@ -8,7 +8,7 @@
   <div class="app">
     <header class="app-bar">
       <a href="{{ $app.RelPermalink }}">
-        {{ with $app.Resources.Get "icon.png" }}<img src="{{ .RelPermalink }}" width="40" height="40" alt="">{{ end }}
+        {{ with or ($app.Resources.Get "game-icon.png") ($app.Resources.Get "icon.png") }}<img src="{{ .RelPermalink }}" width="40" height="40" alt="">{{ end }}
         <span>{{ $app.Title }}</span>
       </a>
     </header>
