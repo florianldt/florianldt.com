@@ -15,7 +15,7 @@
 {{ end }}
 {{ define "main" }}
 {{ $res := .Resources }}
-{{ $video := ($res.Get "voyage-11.mp4").RelPermalink }}
+{{ $video := printf "%s?v=11" ($res.Get "voyage-11.mp4").RelPermalink }}
 <div class="app seas">
   <header class="mast">
     <picture class="horizon">
