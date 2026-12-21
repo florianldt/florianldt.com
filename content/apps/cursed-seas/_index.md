@@ -1,43 +1,52 @@
 ---
 aliases:
   - /apps/pirate-survivors/
-title: "Cursed Seas"
-description: Pixel-art survival at sea for iPhone and iPad.
-layout: app
+title: Cursed Seas
+description: "A pirate survival roguelite for iPhone and iPad. Take the helm, build your arsenal and survive thirty minutes at sea."
+layout: cursed-seas
 weight: 3
 params:
-  tagline: Sail into cursed waters. Bring the flames home. Survive the swarm.
-  # Set once the app is live, e.g. https://apps.apple.com/app/id6826757074
-  appStoreURL: ""
-  # Shown instead of "Coming soon" until appStoreURL is set
-  testFlightURL: https://testflight.apple.com/join/jNN7kaMR
+  appStoreURL: https://apps.apple.com/app/id6826757074
+  preview: true
   theme:
-    background: "#12274d"
-    surface: "#1a3767"
-    accent: "#ffd23f"
-    text: "#f4ead2"
+    background: "#050e1d"
+    surface: "#153054"
+    accent: "#ffcb68"
+    text: "#fff2d6"
     font: PixelifySans.ttf
-  screenshots:
-    - src: gameplay-poster.jpg
-      video: gameplay.mp4
-      alt: Gameplay montage from casting off at the home port, through a level 35 battle and the Iron Admiral boss, to the Ferryman's arrival at level 60
-    - src: home-port.jpg
-      alt: The title screen, with the Swift Sloop moored at the home port's pier
-    - src: blessing.jpg
-      alt: Choosing a blessing after levelling up
-  features:
-    - title: Bring the flames home
-      text: The lighthouse went dark, and five drowned captains stole its flames. Cast off in the Swift Sloop, sink them one by one, and hear what each has to say before the fight.
-    - title: Build your arsenal
-      text: Choose from eleven weapons, from cannon volleys, broadsides and a mortar to fire pots, a whirlpool, chain lightning, a cutlass and orbiting cursed flames. Level each to 8, pair it with the right passive, and open a treasure chest to evolve it.
-    - title: Face the drowned captains
-      text: A boss every five minutes, in a new order each voyage, among raiders, gunships, krakens, jellyfish and sharks. Sink giant champions for their chests and ride out the swells.
-    - title: Escape the Ferryman
-      text: Hold out for thirty minutes and the Ferryman comes to collect. Slip through his soul-fire rings, break the three chains on his lantern and race to the blue harbor before time runs out. Then sail on in Endless.
-    - title: Sail your way
-      text: Play with touch or a compatible controller, set music, sea, sound effects and menu sounds separately, and keep your best voyages in the Ledger, saved on your device.
+  moments:
+    - title: Turn your wake into a weapon.
+      text: Double back across your trail to blast everything in the loop. Cut a tight turn to clear incoming shots or swing wide to pull in distant souls.
+      shot: 01-wake.webp
+      alt: A golden sloop closes a glowing loop of spectral sharks.
+    - title: Recruit the captains you sink.
+      text: A ghost scout joins you after 25 kills. Sink the captains at ten and twenty minutes to add their ships to your fleet.
+      shot: 02-fleet.webp
+      alt: Three ghost ships in formation alongside the player’s ship.
+    - title: Build a better broadside.
+      text: Pick up to six of fourteen weapons. Pair your harpoon with naval mines to make a Tripwire, then lure the swarm through it.
+      shot: 03-level-up.webp
+      alt: A choice between Storm Caller, Grapeshot and an upgrade to Fire Pots.
+    - title: Pick a fight with Old Grimwake.
+      text: Catch a captain in your loop and your fleet will focus its fire. Survive thirty minutes to win, then head home or stay for a duel with the master of the sea.
+      shot: 04-boss.webp
+      alt: Old Grimwake opens fire on the Swift Sloop.
+    - title: Follow the flying fish.
+      text: Chase a school across the Lagoon, splash by splash. Each sea has its own optional adventure and five Ghost Pearls to find.
+      shot: 05-fish.webp
+      alt: Flying fish mark a route over a manta ray in the Lagoon.
+    - title: Spend your haul in port.
+      text: Bring your doubloons home to buy permanent upgrades and new ships. Try the Windrunner for speed or the Sovereign for a heavier broadside.
+      shot: 07-ships.webp
+      alt: The Swift Sloop, Windrunner and Sovereign at sunset in port.
+  waters:
+    - { art: "1", name: Cursed Seas, caption: "Hunt for Ghost Pearls in the shadow of the lighthouse." }
+    - { art: lagoon, name: The Lagoon, caption: "Follow the flying fish through turquoise shallows." }
+    - { art: "2", name: Black River, caption: "Fight in the glow of the lanterns along the river." }
+    - { art: ember, name: Ember Sea, caption: "Cross your wake to light the forges." }
+    - { art: "3", name: Frozen Reach, caption: "Fire the cannons to break open the frozen lakes." }
+    - { art: "4", name: Maelstrom, caption: "Catch the fleeing spirits as the waters close in." }
+    - { art: christmas, name: Winterlight Bay, caption: "December 1 – January 10. Free three reindeer from the Frostguard and Santa joins your fleet." }
 ---
 
-Steer a pirate ship through cursed waters while your weapons fire automatically. Gather soul-lights, choose a new blessing each time you level up, and outlast the swarm.
-
-Play offline on iPhone and iPad. No account, no ads, no in-app purchases.
+You steer. Your guns fire on their own. Pick a blessing every time you level up and survive thirty minutes at sea.
