@@ -4,19 +4,19 @@ aliases:
 title: Privacy Policy
 ---
 
-_Last updated · December 21, 2026_
+_Last updated · December 23, 2026_
 
 This policy covers **Cursed Seas** for iPhone and iPad, developed by Florian Ludot.
 
 ## In short
 
-The game works offline and needs no account. There are no ads. Version 1.1 offers a one-time Full Game purchase. In 1.1 starting with build 213, **Settings → Share gameplay and diagnostics** is off by default. Turn it on to send gameplay events, crash diagnostics and completed voyage reports automatically when connected. Turning it off stops new collection and removes unsent voyage reports. Purchase verification is separate. You choose whether to add a rating or note to a report. A random identifier lets the developer associate reports and events from the same player profile.
+The game works offline and needs no account. There are no ads. Version 1.1 introduced a one-time Full Game purchase. Gameplay and diagnostics sharing is off by default. Starting in 1.1.1, the game asks once at the harbour if you haven’t already chosen. Choose **No thanks** to play without sharing. You can change your choice anytime in **Settings → Share gameplay and diagnostics**. Turn it on to send gameplay events, crash diagnostics and completed voyage reports automatically when connected. Turning it off stops new collection and removes unsent voyage reports. Purchase verification is separate. You choose whether to add a rating or note to a report. A random identifier lets the developer associate reports and events from the same player profile.
 
 **Earlier versions.** Version 1.0 and earlier TestFlight builds from 118 through 212 automatically send completed voyage reports when connected, even if you skip feedback. They also send gameplay events and crash diagnostics when configured. They do not have a switch for this. You can play offline. Version 1.0 has no in-app purchases.
 
 ## Purchases
 
-In versions that offer Full Game, Apple handles payment. The game uses [RevenueCat](https://www.revenuecat.com/privacy/) to show the local price, verify access and restore purchases. RevenueCat processes purchase records, an automatically assigned app user ID and technical data such as the app and operating system versions. The game checks the original Apple download on your device so existing players can keep access. The developer does not receive your payment card details.
+In versions that offer Full Game, Apple handles payment. The game uses [RevenueCat](https://www.revenuecat.com/privacy/) to show the local price, verify access and restore purchases. RevenueCat processes purchase records, an automatically assigned app user ID and technical data such as the app and operating system versions. RevenueCat also provides purchase analytics to the developer. Purchase processing is independent of your gameplay sharing choice. The game checks the original Apple download on your device so existing players can keep access. The developer does not receive your payment card details.
 
 ## Data stored on your device
 
@@ -30,9 +30,10 @@ Deleting the app removes its local files. Backups and purchase records are separ
 
 When sharing is enabled, the game sends gameplay events to PostHog, an analytics service the developer uses, hosted in the United States. They describe how the game is played and help balance it.
 
-- when a run starts and ends, including the mode, ship, length, level, kills, doubloons, bosses sunk and blessings taken
-- what happens during a run, including blessings offered and chosen, rerolls, bosses arriving and sinking
+- when a run starts, resumes, ends or is abandoned, including a random run ID, the sea, mode, ship, length, level, kills and doubloons
+- gameplay milestones such as blessings, rerolls, boss fights and their duration, adventure rewards, Ghost Pearls, weapon evolutions and Deeds
 - purchases with in-game doubloons and the ratings you give a run
+- starting in 1.1.1, where you opened the Full Game offer, when you try to buy or restore it and the outcome, such as a cancellation or unlock. The game does not send receipts, transaction IDs or RevenueCat customer IDs to PostHog
 - the game version, your device model and iOS or iPadOS version
 - if the game crashes, a crash report with the stack trace, sent the next time you open it.
 
