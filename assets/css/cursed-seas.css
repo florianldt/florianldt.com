@@ -14,8 +14,7 @@
 .seas a {text-underline-offset:5px}
 .seas p {text-wrap:pretty;color:var(--mist)}
 .seas .mast {--sky:clamp(600px,80svh,940px);position:relative;isolation:isolate}
-.seas .horizon {position:absolute;inset:0 0 auto;height:var(--sky);z-index:-1}
-.horizon img {height:100%;width:100%;display:block;object-fit:cover}
+.seas .horizon {position:absolute;inset:0 0 auto;height:var(--sky);z-index:-1;background-size:cover;background-position:center;overflow:hidden}
 .horizon::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,7,23,.68),transparent 32%,transparent 65%,rgba(5,14,29,.68) 81%,var(--ink))}
 .mast nav {position:absolute;display:flex;justify-content:space-between;inset:0 0 auto;padding:24px 4vw;z-index:1}
 .mast nav a {color:#fff3dc;font:17px var(--app-display);text-decoration:none;padding:8px;text-shadow:0 2px 3px #010817}
@@ -29,14 +28,13 @@
 .seas .gold {color:#251220;background:linear-gradient(#ffdf87,#ffbd45)}
 .seas .watch {color:var(--gold);background:#081528;box-shadow:0 4px 0 #35203b}
 .seas .gold:hover,.seas .watch:hover {transform:translateY(-3px);filter:brightness(1.1)}
-.seas main {width:min(1160px,90%);margin:auto}
+.seas main {position:relative;width:min(1160px,90%);margin:auto}
 .kicker,.folio {font:500 16px/1.3 var(--app-display);letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
 .kicker {display:flex;align-items:center;justify-content:center;gap:16px}
 .kicker:before,.kicker:after {content:"";width:clamp(28px,8vw,95px);height:1px;background:linear-gradient(90deg,transparent,#d69942)}
 .kicker:after {transform:rotate(180deg)}
 .lead {max-width:740px;margin:clamp(85px,12vh,155px) auto 56px}
 .lead p {margin:19px auto 0;font:clamp(24px,2.4vw,34px)/1.28 var(--display);text-wrap:balance;color:inherit}
-.lead p.note {font-family:inherit;font-size:16px;line-height:1.5;color:var(--mist)}
 .reader {position:relative;text-align:left;display:grid}
 .reader figure[aria-hidden=true] {visibility:hidden;pointer-events:none}
 .reader figure {grid-area:1/1;display:grid;align-items:center;grid-template-columns:61% 1fr;gap:5%}
@@ -70,9 +68,40 @@
 .seas dialog button {position:absolute;right:0;bottom:calc(100% + 10px)}
 .seas video {display:block;width:100%;aspect-ratio:1920/886}
 body:has(.seas dialog[open]) {overflow:hidden}
+/* Winterlight Bay uses the same hat placement as the 256 × 128 title sprite. */
+.seas .holiday,.winterlight .standard {display:none}
+.winterlight .holiday {display:block}
+.winterlight .horizon {background-position:50% 35%}
+.winterlight .horizon::after {background:linear-gradient(#0108198a,transparent 33%,transparent 51%,#020b1ce6 74%,var(--ink))}
+.winterlight .mast h1 {position:relative;width:min(66vw,calc(var(--sky)*.43));margin:auto;height:auto;top:calc(var(--sky)*.087);padding:0}
+.winterlight .mast h1 img {width:100%}
+.winterlight .mast h1::after {content:"";position:absolute;left:40.47%;top:-19.53%;width:19.92%;aspect-ratio:30/24;background-size:contain;image-rendering:pixelated}
+.winterlight .invitation {margin-top:calc(var(--sky)*.425)}
+.seas .holiday h2 {margin-top:12px;color:#fff4db}
+.holiday p {max-width:640px;color:#e6f4ff;line-height:1.45}
+.winterlight .guide {display:inline-block;margin-top:22px;font:18px var(--app-display);color:#abeee6}
+.winterlight .lead {margin-top:70px}
+@media (max-aspect-ratio:4/5) {
+  .winterlight .horizon {background-position:50% 29%}
+  .winterlight .horizon::after {background:linear-gradient(#03102d80,transparent 30%,transparent 53%,#051023db 72%,var(--ink))}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .winterlight .horizon::before {
+    content:"";position:absolute;inset:-170px 0 0;
+    background:radial-gradient(circle at 20% 30%,#fffc 1px,transparent 2px),
+               radial-gradient(circle at 72% 75%,#fff9 1.5px,transparent 2px),
+               radial-gradient(circle at 42% 90%,#fff8 1px,transparent 1.5px);
+    background-size:193px 170px;animation:snowfall 5s ease-out both;
+  }
+  @keyframes snowfall {to {transform:translateY(170px);opacity:0}}
+}
 @media(min-aspect-ratio: 7/4) {
-  .horizon img {object-position:50% 45%}
+  .horizon {background-position:50% 45%}
   .seas .mast {--sky:max(550px,46vw)}
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .winterlight .mast {--sky:clamp(370px,50vw,475px)}
+  .winterlight .horizon {background-position:50% 55%}
 }
 @media(max-width:940px) {
   .reader figure {display:block}
@@ -90,6 +119,7 @@ body:has(.seas dialog[open]) {overflow:hidden}
   .invitation {margin-top:calc(var(--sky)*.405)}
   .invitation h2 {font-size:clamp(30px,8.6vw,46px)}
   .invitation p {max-width:320px}
+  .holiday p {max-width:380px}
   .actions {gap:10px;margin-top:22px}
   .actions a.gold,.actions a.watch {min-height:50px;font-size:clamp(14px,4.1vw,18px);padding:10px 3vw;gap:6px}
   .panes {flex-direction:column;height:auto}
@@ -101,6 +131,9 @@ body:has(.seas dialog[open]) {overflow:hidden}
   .atlas {margin-top:75px}
   .kicker {font-size:14px;gap:10px}
   .seas dialog {width:min(94vw,150svh)}
+}
+@media(max-width:360px) {
+  .actions a.gold,.actions a.watch {padding:8px;gap:4px}
 }
 @media(prefers-reduced-motion: reduce) {
   .seas * {transition:none!important}

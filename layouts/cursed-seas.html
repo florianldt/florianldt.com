@@ -1,6 +1,22 @@
 {{ define "title" }}Cursed Seas · Pirate survival for iPhone and iPad{{ end }}
 {{ define "head" }}
   {{ partial "app-theme.html" . }}
+  {{/* Match the in-game event window in the player's local calendar, before first paint. */}}
+  <script>
+    const today = new Date();
+    if (today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 10)) {
+      document.documentElement.classList.add('winterlight');
+    }
+  </script>
+  <style>
+    .seas .horizon {background-image:url('{{ (.Resources.Get "sunset.webp").RelPermalink }}')}
+    .winterlight .seas .horizon {background-image:url('{{ (.Resources.Get "winterlight.webp").RelPermalink }}')}
+    .winterlight .mast h1::after {background-image:url('{{ (.Resources.Get "title-hat.png").RelPermalink }}')}
+    @media (max-aspect-ratio: 4/5) {
+      .seas .horizon {background-image:url('{{ (.Resources.Get "sunset-small.webp").RelPermalink }}')}
+      .winterlight .seas .horizon {background-image:url('{{ (.Resources.Get "winterlight-portrait.webp").RelPermalink }}')}
+    }
+  </style>
   <link rel="canonical" href="{{ .Permalink }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ .Description }}">
@@ -18,30 +34,34 @@
 {{ $video := printf "%s?v=11" ($res.Get "voyage-11.mp4").RelPermalink }}
 <div class="app seas">
   <header class="mast">
-    <picture class="horizon">
-      <source media="(max-width: 760px)" srcset="{{ ($res.Get "sunset-small.webp").RelPermalink }}">
-      <img src="{{ ($res.Get "sunset.webp").RelPermalink }}" fetchpriority="high" alt="">
-    </picture>
+    <div class="horizon" aria-hidden="true"></div>
     <nav aria-label="Site">
       <a href="{{ "apps/" | relURL }}">← All apps</a>
       {{ with .GetPage "support" }}<a href="{{ .RelPermalink }}">Support</a>{{ end }}
     </nav>
     <h1><img src="{{ ($res.Get "wordmark.png").RelPermalink }}" width="768" height="384" alt="{{ .Title }}"></h1>
     <div class="invitation">
-      <h2>Survive the swarm.</h2>
-      <p>A pirate survival roguelite for iPhone and iPad</p>
-      <div class="actions">
-        <a class="gold" href="{{ .Params.appStoreURL }}">View on App Store <span aria-hidden="true">↗</span></a>
-        <a class="watch" aria-label="{{ if .Params.preview }}Watch the version 1.1 preview trailer{{ else }}Watch the gameplay trailer{{ end }}" href="{{ $video }}"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M2 0v16l13-8z"/></svg>{{ if .Params.preview }}1.1 preview{{ else }}Watch trailer{{ end }}</a>
+      <div class="standard">
+        <h2>Survive the swarm.</h2>
+        <p>A pirate survival roguelite for iPhone and iPad</p>
       </div>
+      <div class="holiday">
+        <span class="kicker">Free through January 10</span>
+        <h2>Christmas in Winterlight Bay</h2>
+        <p>Rescue three reindeer from the Frostguard and Santa joins your fleet with exploding gifts.</p>
+      </div>
+      <div class="actions">
+        <a class="gold" href="{{ .Params.appStoreURL }}">App Store <span aria-hidden="true">↗</span></a>
+        <a class="watch" aria-label="Watch the gameplay trailer" href="{{ $video }}"><svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" d="M2 0v16l13-8z"/></svg>Watch trailer</a>
+      </div>
+      {{ with .GetPage "support" }}<a class="holiday guide" href="{{ .RelPermalink }}#how-do-i-find-santa">How to find Santa →</a>{{ end }}
     </div>
   </header>
   <main>
     <section class="log" aria-label="Gameplay gallery">
       <div class="lead">
-        <span class="kicker">{{ if .Params.preview }}Version 1.1 preview{{ else }}The voyage{{ end }}</span>
+        <span class="kicker">Cursed Seas · Version 1.1</span>
         {{ .Content }}
-        {{ if .Params.preview }}<p class="note">Version 1.0 is on the App Store now. The trailer and gallery show the upcoming update.</p>{{ end }}
       </div>
       <div class="reader" aria-live="polite">
         {{ range $i, $m := .Params.moments }}
@@ -61,7 +81,7 @@
       </div>
     </section>
     <section class="atlas" aria-labelledby="chart">
-      <span class="kicker">{{ if .Params.preview }}Coming in 1.1{{ else }}Sea chart{{ end }}</span>
+      <span class="kicker">Sea chart</span>
       <h2 id="chart">Choose your sea</h2>
       <div class="panes">
         {{ range $i, $sea := .Params.waters }}
@@ -71,12 +91,12 @@
           </button>
         {{ end }}
       </div>
-      <p>{{ if .Params.preview }}In 1.1, the{{ else }}The{{ end }} first sea and seasonal voyages are free. A single purchase ($4.99 in the US) opens up five more seas and Endless mode as you progress. Players who downloaded 1.0 from the App Store keep full access.</p>
+      <p>The first sea and seasonal voyages are free. A single purchase ($4.99 in the US) opens up five more seas and Endless mode as you progress. Players who downloaded 1.0 from the App Store keep full access.</p>
     </section>
     <section class="dock">
       <img loading="lazy" src="{{ ($res.Get "game-icon.png").RelPermalink }}" width="88" height="88" alt="">
       <h2>Cursed Seas</h2>
-      <p>Play offline with touch or a controller. No ads or account required.</p>
+      <p>Play offline on iPhone or iPad with touch or a controller. No ads or account required.</p>
       <a class="gold" href="{{ .Params.appStoreURL }}">View on App Store <span aria-hidden="true">↗</span></a>
     </section>
   </main>

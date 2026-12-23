@@ -7,7 +7,6 @@ layout: cursed-seas
 weight: 3
 params:
   appStoreURL: https://apps.apple.com/app/id6826757074
-  preview: true
   theme:
     background: "#050e1d"
     surface: "#153054"
@@ -49,4 +48,4 @@ params:
     - { art: christmas, name: Winterlight Bay, caption: "December 1 – January 10. Free three reindeer from the Frostguard and Santa joins your fleet." }
 ---
 
-You steer. Your guns fire on their own. Pick a blessing every time you level up and survive thirty minutes at sea.
+You steer. Your guns fire on their own. Pick a blessing each time you level up and survive thirty minutes at sea.
