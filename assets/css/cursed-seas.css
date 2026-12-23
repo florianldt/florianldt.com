@@ -60,7 +60,7 @@
 [aria-pressed=true] .legend span {display:block;max-width:490px;margin-top:10px;line-height:1.4}
 .atlas p {max-width:730px;margin:32px auto;text-wrap:balance}
 .dock {margin:85px 0;padding-top:68px;border-top:1px solid #aebfe025}
-.dock img {border-radius:20px;box-shadow:0 6px 40px #083767}
+.dock img {margin-inline:auto;border-radius:20px;box-shadow:0 6px 40px #083767}
 .dock h2 {font-size:40px;margin:15px auto 10px}
 .dock p {margin:0 auto 25px;text-wrap:balance}
 .seas dialog {width:min(95vw,157svh,1320px);padding:0;overflow:visible;border:1px solid var(--gold);background:var(--ink)}
@@ -120,6 +120,8 @@ body:has(.seas dialog[open]) {overflow:hidden}
   .invitation h2 {font-size:clamp(30px,8.6vw,46px)}
   .invitation p {max-width:320px}
   .holiday p {max-width:380px}
+  .holiday .kicker {letter-spacing:.06em;font-size:clamp(12px,3.55vw,14px);gap:6px}
+  .holiday .kicker::before,.holiday .kicker::after {width:4vw}
   .actions {gap:10px;margin-top:22px}
   .actions a.gold,.actions a.watch {min-height:50px;font-size:clamp(14px,4.1vw,18px);padding:10px 3vw;gap:6px}
   .panes {flex-direction:column;height:auto}

@@ -32,7 +32,7 @@ Open the **Sea Chart** beside Pause. Pin a destination by tapping the map. Tap t
 
 ## How do I find Santa?
 
-Choose **Winterlight Bay** after selecting your ship. The bay is free for everyone from December 1 through January 10, based on your device’s date.
+Choose **Winterlight Bay** after selecting your ship. The bay opens December 1 and closes after January 10, based on your device’s date. Everyone can sail it without a Full Game purchase.
 
 Open the **Sea Chart** to find the three reindeer. Sink the Frostguard around each cage before the clock reaches 29:00. Each rescue earns you exploding gifts. Free all three and Santa joins your fleet. Survive 30 minutes to discover the **Evergreen**, then buy it in port with doubloons.
 
