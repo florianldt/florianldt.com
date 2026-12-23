@@ -1,3 +1,6 @@
+{{ define "head" }}
+  {{ partial "winterlight.html" . }}
+{{ end }}
 {{ define "main" }}
   <main class="page">
     <h1>{{ .Title }}</h1>
@@ -6,7 +9,13 @@
         <li>
           {{- /* Entries with params.url link out to their own site. */}}
           <a href="{{ .Params.url | default .RelPermalink }}"{{ with .Params.url }} target="_blank" rel="noopener"{{ end }}>
-            {{ with or (.Resources.Get "game-icon.png") (.Resources.GetMatch "icon.*") }}<img src="{{ .RelPermalink }}" width="64" height="64" alt="">{{ end }}
+            {{ $winter := .Resources.Get "winterlight-icon.png" }}
+            {{ with or (.Resources.Get "game-icon.png") (.Resources.GetMatch "icon.*") }}
+              <img {{ if $winter }}class="standard"{{ end }} src="{{ .RelPermalink }}" width="64" height="64" alt="">
+            {{ end }}
+            {{ with $winter }}
+              <img class="holiday" src="{{ .RelPermalink }}" width="64" height="64" alt="">
+            {{ end }}
             <span>
               <strong>{{ .Title }}</strong>
               {{ with .Description }}<small>{{ . }}</small>{{ end }}

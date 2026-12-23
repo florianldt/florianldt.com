@@ -1,0 +1,11 @@
+{{/* Match the in-game season in the visitor's local calendar, even across midnight. */}}
+<script>
+  (function syncWinterlight() {
+    const now = new Date();
+    const month = now.getMonth();
+    const open = month === 11 || (month === 0 && now.getDate() <= 10);
+    document.documentElement.classList.toggle('winterlight', open);
+    const midnight = new Date(now.getFullYear(), month, now.getDate() + 1);
+    setTimeout(syncWinterlight, midnight - now);
+  })();
+</script>

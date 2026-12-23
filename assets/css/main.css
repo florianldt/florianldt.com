@@ -108,6 +108,11 @@ body {
     flex-shrink: 0;
 }
 
+html:not(.winterlight) .app-list .holiday,
+.winterlight .app-list .standard {
+    display: none;
+}
+
 .app-list strong {
     display: block;
     color: #8954a8;

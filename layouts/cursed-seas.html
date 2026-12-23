@@ -1,13 +1,7 @@
 {{ define "title" }}Cursed Seas · Pirate survival for iPhone and iPad{{ end }}
 {{ define "head" }}
   {{ partial "app-theme.html" . }}
-  {{/* Match the in-game event window in the player's local calendar, before first paint. */}}
-  <script>
-    const today = new Date();
-    if (today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 10)) {
-      document.documentElement.classList.add('winterlight');
-    }
-  </script>
+  {{ partial "winterlight.html" . }}
   <style>
     .seas .horizon {background-image:url('{{ (.Resources.Get "sunset.webp").RelPermalink }}')}
     .winterlight .seas .horizon {background-image:url('{{ (.Resources.Get "winterlight.webp").RelPermalink }}')}
