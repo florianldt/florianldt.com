@@ -1,0 +1,59 @@
+{{- $source := .File.ContentBaseName -}}
+{{- if not (in (slice "tiktok" "instagram" "youtube") $source) }}{{ errorf "Unexpected social source %s" $source }}{{ end -}}
+{{- $token := os.Getenv "HUGO_CS_POSTHOG_PUBLIC" -}}
+{{- $provider := os.Getenv "HUGO_CS_APPLE_PROVIDER" -}}
+{{- if and $token (not (findRE "^phc_[a-zA-Z0-9_-]+$" $token)) }}{{ errorf "Only a public PostHog project token is allowed" }}{{ end -}}
+{{- if and $provider (not (findRE "^[0-9]+$" $provider)) }}{{ errorf "Invalid Apple provider number" }}{{ end -}}
+{{- $store := .Parent.Params.appStoreURL -}}
+{{- with $provider }}{{ $store = printf "%s?pt=%s&ct=cs_%s&mt=8" $store . $source }}{{ end -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Cursed Seas · Pirate survival for iPhone and iPad">
+  <meta property="og:image" content="{{ (.Parent.Resources.Get "cover.jpg").Permalink }}">
+  <meta property="og:description" content="{{ .Parent.Description }}">
+  <title>Get Cursed Seas on the App Store</title>
+  <noscript><meta http-equiv="refresh" content="0;url={{ $store }}"></noscript>
+  <style>
+    body{margin:0;background:#050e1d;color:#fff2d6;font:16px system-ui;display:grid;min-height:100svh;place-items:center;text-align:center}
+    img{border-radius:24px} h1{margin:.5em 0} a{display:inline-block;background:#ffcb68;color:#050e1d;padding:12px 20px;font-weight:700;border-radius:12px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main>
+    <img alt="" width="90" height="90" src="{{ (.Parent.Resources.Get "game-icon.png").RelPermalink }}">
+    <h1>Cursed Seas</h1>
+    <a id="store" href="{{ $store }}">Open in the App Store ↗</a>
+  </main>
+  <script>
+    (() => {
+      const openStore = () => {
+        try {
+          const key = {{ $token }}
+          if (key && location.hostname === 'florianldt.com' && !navigator.webdriver &&
+              !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' &&
+              !/bot|spider|crawler|preview|facebookexternalhit/i.test(navigator.userAgent)) {
+            // One ephemeral ID per open. Never store identifiers or forward query parameters.
+            const body = JSON.stringify({
+              api_key: key, event: 'social_link_opened', distinct_id: crypto.randomUUID(),
+              properties: {source: {{ $source }}, $process_person_profile: false, $geoip_disable: true}
+            })
+            fetch('https://us.i.posthog.com/i/v0/e/', {
+              method: 'POST', body, keepalive: true, credentials: 'omit',
+              referrerPolicy: 'no-referrer', mode: 'no-cors'
+            }).catch(() => {})
+          }
+        } finally {
+          location.replace(document.getElementById('store').href)
+        }
+      }
+      if (document.prerendering) document.addEventListener('prerenderingchange', openStore, {once:true})
+      else openStore()
+    })()
+  </script>
+</body>
+</html>

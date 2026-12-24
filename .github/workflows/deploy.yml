@@ -20,6 +20,9 @@ jobs:
           extended: true
 
       - run: hugo --minify
+        env:
+          HUGO_CS_POSTHOG_PUBLIC: ${{ vars.CS_POSTHOG_PUBLIC }}
+          HUGO_CS_APPLE_PROVIDER: ${{ vars.CS_APPLE_PROVIDER }}
 
       - uses: peaceiris/actions-gh-pages@v4
         with:
