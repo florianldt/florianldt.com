@@ -6,6 +6,9 @@
 {{- if and $provider (not (findRE "^[0-9]+$" $provider)) }}{{ errorf "Invalid Apple provider number" }}{{ end -}}
 {{- $store := .Parent.Params.appStoreURL -}}
 {{- with $provider }}{{ $store = printf "%s?pt=%s&ct=cs_%s&mt=8" (replace $store "/app/id" "/app/apple-store/id") . $source }}{{ end -}}
+{{- $image := (.Parent.Resources.Get "social-preview.jpg").Permalink -}}
+{{- $title := "Cursed Seas: Pirate Roguelite" -}}
+{{- $alt := "Cursed Seas app icon with a red-sailed ship beneath a glowing skull" -}}
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,8 +16,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta property="og:title" content="Cursed Seas · Pirate survival for iPhone and iPad">
-  <meta property="og:image" content="{{ (.Parent.Resources.Get "cover.jpg").Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="Cursed Seas">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ $alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ .Parent.Description }}">
+  <meta name="twitter:image" content="{{ $image }}">
+  <meta name="twitter:image:alt" content="{{ $alt }}">
   <meta property="og:description" content="{{ .Parent.Description }}">
   <title>Get Cursed Seas on the App Store</title>
   <noscript><meta http-equiv="refresh" content="0;url={{ $store }}"></noscript>
