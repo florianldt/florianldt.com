@@ -6,9 +6,9 @@
 {{- if and $provider (not (findRE "^[0-9]+$" $provider)) }}{{ errorf "Invalid Apple provider number" }}{{ end -}}
 {{- $store := .Parent.Params.appStoreURL -}}
 {{- with $provider }}{{ $store = printf "%s?pt=%s&ct=cs_%s&mt=8" (replace $store "/app/id" "/app/apple-store/id") . $source }}{{ end -}}
-{{- $image := (.Parent.Resources.Get "social-preview.jpg").Permalink -}}
+{{- $image := (.Parent.Resources.Get "social-sail.jpg").Permalink -}}
 {{- $title := "Cursed Seas: Pirate Roguelite" -}}
-{{- $alt := "Cursed Seas app icon with a red-sailed ship beneath a glowing skull" -}}
+{{- $alt := "Cursed Seas in gold lettering beside a red-sailed ship under a glowing skull moon" -}}
 <!doctype html>
 <html lang="en">
 <head>
