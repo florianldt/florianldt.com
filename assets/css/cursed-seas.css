@@ -63,10 +63,11 @@
 .dock img {margin-inline:auto;border-radius:20px;box-shadow:0 6px 40px #083767}
 .dock h2 {font-size:40px;margin:15px auto 10px}
 .dock p {margin:0 auto 25px;text-wrap:balance}
-.seas dialog {width:min(95vw,157svh,1320px);padding:0;overflow:visible;border:1px solid var(--gold);background:var(--ink)}
+/* Leave space above the 16:9 player for the close button in landscape. */
+.seas dialog {top:54px;width:min(94vw,calc((100svh - 84px) * 16 / 9),1320px);padding:0;overflow:visible;border:1px solid var(--gold);background:var(--ink)}
 .seas dialog::backdrop {background:#000718ed}
 .seas dialog button {position:absolute;right:0;bottom:calc(100% + 10px)}
-.seas video {display:block;width:100%;aspect-ratio:1920/886}
+.seas video {display:block;width:100%;aspect-ratio:16/9}
 body:has(.seas dialog[open]) {overflow:hidden}
 /* Winterlight Bay uses the same hat placement as the 256 × 128 title sprite. */
 .seas .holiday,.winterlight .standard {display:none}
@@ -132,7 +133,6 @@ body:has(.seas dialog[open]) {overflow:hidden}
   .panes [aria-pressed=true] .legend {justify-content:flex-end;padding:6%;background:linear-gradient(transparent 5%,#01091b)}
   .atlas {margin-top:75px}
   .kicker {font-size:14px;gap:10px}
-  .seas dialog {width:min(94vw,150svh)}
 }
 @media(max-width:360px) {
   .actions a.gold,.actions a.watch {padding:8px;gap:4px}
