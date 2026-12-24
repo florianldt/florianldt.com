@@ -1,11 +1,11 @@
 {{- $source := .File.ContentBaseName -}}
-{{- if not (in (slice "tiktok" "instagram" "youtube") $source) }}{{ errorf "Unexpected social source %s" $source }}{{ end -}}
+{{- if not (in (slice "tiktok" "instagram" "youtube" "x" "discord" "linkedin") $source) }}{{ errorf "Unexpected social source %s" $source }}{{ end -}}
 {{- $token := os.Getenv "HUGO_CS_POSTHOG_PUBLIC" -}}
 {{- $provider := os.Getenv "HUGO_CS_APPLE_PROVIDER" -}}
 {{- if and $token (not (findRE "^phc_[a-zA-Z0-9_-]+$" $token)) }}{{ errorf "Only a public PostHog project token is allowed" }}{{ end -}}
 {{- if and $provider (not (findRE "^[0-9]+$" $provider)) }}{{ errorf "Invalid Apple provider number" }}{{ end -}}
 {{- $store := .Parent.Params.appStoreURL -}}
-{{- with $provider }}{{ $store = printf "%s?pt=%s&ct=cs_%s&mt=8" $store . $source }}{{ end -}}
+{{- with $provider }}{{ $store = printf "%s?pt=%s&ct=cs_%s&mt=8" (replace $store "/app/id" "/app/apple-store/id") . $source }}{{ end -}}
 <!doctype html>
 <html lang="en">
 <head>
