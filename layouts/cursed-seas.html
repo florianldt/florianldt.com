@@ -25,7 +25,7 @@
 {{ end }}
 {{ define "main" }}
 {{ $res := .Resources }}
-{{ $video := printf "%s?v=11" ($res.Get "voyage-11.mp4").RelPermalink }}
+{{ $video := (resources.Get "apps/cursed-seas/trailer.mp4" | fingerprint).RelPermalink }}
 <div class="app seas">
   <header class="mast">
     <div class="horizon" aria-hidden="true"></div>
@@ -96,9 +96,9 @@
     </section>
   </main>
   {{ partial "app-footer.html" . }}
-  <dialog aria-label="Cursed Seas 1.1 gameplay trailer">
+  <dialog aria-label="Cursed Seas gameplay trailer">
     <button type="button" aria-label="Close trailer" autofocus>×</button>
-    <video controls playsinline preload="none" poster="{{ ($res.Get "01-wake.webp").RelPermalink }}" src="{{ $video }}"></video>
+    <video controls playsinline preload="none" poster="{{ (resources.Get "apps/cursed-seas/trailer-poster.webp" | fingerprint).RelPermalink }}" src="{{ $video }}"></video>
   </dialog>
 </div>
 {{ with resources.Get "js/cursed-seas.js" | minify | fingerprint }}
